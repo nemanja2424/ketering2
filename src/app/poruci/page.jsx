@@ -150,7 +150,7 @@ const CUSTOM_SECTIONS = [
     id: 'prilog',
     title: 'Prilog',
     portionLabel: '100g',
-    maxSelections: 2,
+    maxSelections: 1,
     options: [
       {
         id: 'batat-zacini',
@@ -262,7 +262,7 @@ const CUSTOM_SECTIONS = [
     id: 'salate',
     title: 'Salata',
     portionLabel: '100g',
-    maxSelections: 2,
+    maxSelections: 1,
     options: [
       {
         id: 'zeleni-mix',
