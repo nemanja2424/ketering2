@@ -24,6 +24,15 @@ CREATE TABLE IF NOT EXISTS narudzbine_attachments (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS obavestenja (
+    id BIGSERIAL PRIMARY KEY,
+    message TEXT NOT NULL,
+    starts_on DATE NOT NULL,
+    ends_on DATE NOT NULL CHECK (ends_on >= starts_on),
+    revision UUID NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 INSERT INTO narudzbine (
     ime,
     email,

@@ -1,0 +1,22 @@
+.dialog {
+  width: min(620px, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: max(1rem, env(safe-area-inset-top)) auto auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  overflow-y: auto;
+  color: #011209;
+  background: #f8eadb;
+  border: 2px solid #566f2d;
+  border-top: 8px solid #566f2d;
+  border-radius: 12px;
+  box-shadow: 0 20px 70px rgba(1, 18, 9, 0.35);
+}
+
+.dialog::backdrop { background: rgba(1, 18, 9, 0.45); }
+.heading { display: flex; align-items: center; gap: 0.8rem; color: #566f2d; }
+.heading svg { flex-shrink: 0; font-size: 1.5rem; }
+.heading h2 { font-size: clamp(1.4rem, 5vw, 1.8rem); }
+.message { margin: 1.2rem 0; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.message + .message { border-top: 1px solid rgba(86, 111, 45, 0.25); padding-top: 1.2rem; }
+.closeButton { min-height: 44px; padding: 0.7rem 1.5rem; color: #fff; background: #566f2d; border: 0; border-radius: 8px; font: inherit; font-weight: 800; cursor: pointer; }
+.closeButton:focus-visible { outline: 3px solid #011209; outline-offset: 3px; }

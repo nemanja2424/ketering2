@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "../components/Header";
 import Footer from "@/components/Footer";
+import CustomerAnnouncements from "@/components/CustomerAnnouncements";
 import { createMetadata, organizationJsonLd } from "@/lib/seo";
 
 const geistSans = Geist({
@@ -29,6 +30,7 @@ export default function RootLayout({ children }) {
         <Header />
         {children}
         <Footer />
+        <CustomerAnnouncements />
       </body>
     </html>
   );

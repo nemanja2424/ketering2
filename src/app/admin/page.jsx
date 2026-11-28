@@ -402,6 +402,9 @@ export default function AdminPage() {
           <h1>Narudžbine</h1>
         </div>
         <div className={styles.headerActions}>
+          <Link href="/admin/obavestenja" className={styles.refreshButton}>
+            Obaveštenja
+          </Link>
           <Link href="/admin/pretplate" className={styles.refreshButton}>
             Pretplate
           </Link>
