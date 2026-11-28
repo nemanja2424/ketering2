@@ -1,7 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { AdminOrderNotifications, useAdminOrders } from '@/components/AdminOrders';
 import {
   FaArrowLeft,
   FaCalendarAlt,
@@ -127,55 +128,15 @@ function getSearchText(subscription) {
 }
 
 export default function PretplateAdminPage() {
-  const [checkingSession, setCheckingSession] = useState(true);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const {
+    checkingSession, isLoggedIn, narudzbine, loadingData,
+    fetchNarudzbine, handleLoginSuccess, handleLogout,
+  } = useAdminOrders();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
-  const [narudzbine, setNarudzbine] = useState([]);
-  const [loadingData, setLoadingData] = useState(false);
   const [paymentFilter, setPaymentFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
-
-  const fetchNarudzbine = useCallback(async () => {
-    setLoadingData(true);
-    try {
-      const response = await fetch('/api/narudzbine', { cache: 'no-store' });
-      if (response.ok) {
-        const data = await response.json();
-        setNarudzbine(data);
-      }
-    } catch (err) {
-      console.error('Greška pri učitavanju pretplata:', err);
-    } finally {
-      setLoadingData(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    const timeoutId = window.setTimeout(() => {
-      setIsLoggedIn(sessionStorage.getItem('adminLoggedIn') === 'true');
-      setCheckingSession(false);
-    }, 0);
-
-    return () => {
-      window.clearTimeout(timeoutId);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!isLoggedIn) {
-      return undefined;
-    }
-
-    const timeoutId = window.setTimeout(() => {
-      fetchNarudzbine();
-    }, 0);
-
-    return () => {
-      window.clearTimeout(timeoutId);
-    };
-  }, [fetchNarudzbine, isLoggedIn]);
 
   const subscriptions = useMemo(
     () =>
@@ -266,8 +227,7 @@ export default function PretplateAdminPage() {
       const data = await response.json();
 
       if (response.ok) {
-        sessionStorage.setItem('adminLoggedIn', 'true');
-        setIsLoggedIn(true);
+        handleLoginSuccess();
         setEmail('');
         setPassword('');
       } else {
@@ -277,12 +237,6 @@ export default function PretplateAdminPage() {
       setError('Greška pri autentifikaciji');
       console.error(err);
     }
-  };
-
-  const handleLogout = () => {
-    sessionStorage.removeItem('adminLoggedIn');
-    setIsLoggedIn(false);
-    setNarudzbine([]);
   };
 
   if (checkingSession) {
@@ -356,6 +310,8 @@ export default function PretplateAdminPage() {
           </button>
         </div>
       </header>
+
+      <AdminOrderNotifications />
 
       <section className={styles.statsGrid} aria-label="Pregled pretplata">
         <div>

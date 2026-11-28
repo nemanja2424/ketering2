@@ -1,4 +1,5 @@
 import styles from './layout.module.css';
+import { AdminOrdersProvider } from '@/components/AdminOrders';
 
 export const metadata = {
   title: 'Admin Panel | Ketering',
@@ -16,7 +17,7 @@ export const metadata = {
 export default function AdminLayout({ children }) {
   return (
     <div className={styles.adminLayout}>
-      {children}
+      <AdminOrdersProvider>{children}</AdminOrdersProvider>
     </div>
   );
 }
