@@ -7,8 +7,7 @@
   border-radius: 8px;
 }
 
-.controls,
-.notification {
+.controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -22,21 +21,32 @@
 }
 
 .panel button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
   min-height: 44px;
   max-width: 100%;
-  padding: 0.7rem 1rem;
+  padding: 0.5rem;
   color: #566f2d;
   background: rgba(255, 255, 255, 0.58);
   border: 1px solid rgba(86, 111, 45, 0.24);
   border-radius: 8px;
   font: inherit;
+  font-size: 1.25rem;
   font-weight: 900;
   cursor: pointer;
 }
 
-.panel button[aria-pressed='true'],
-.notification {
+.panel button[aria-pressed='true'] {
   background: rgba(86, 111, 45, 0.12);
+}
+
+.panel button[aria-pressed='false'] {
+  color: #fff;
+  background: #8b2f22;
+  border-color: #8b2f22;
 }
 
 .panel button:disabled {
@@ -44,18 +54,68 @@
   cursor: wait;
 }
 
-.notification {
-  margin-top: 0.8rem;
-  padding: 0.8rem;
-  border-radius: 8px;
-}
-
 .error {
   color: #7a241c;
 }
 
-@media (max-width: 560px) {
-  .controls > button {
-    width: 100%;
-  }
+.dialog {
+  box-sizing: border-box;
+  width: min(480px, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  overflow-y: auto;
+  color: #011209;
+  background: #f8eadb;
+  border: 1px solid rgba(86, 111, 45, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 24px 80px rgba(1, 18, 9, 0.4);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.dialog::backdrop {
+  background: rgba(1, 18, 9, 0.75);
+}
+
+.dialogLabel {
+  color: #566f2d;
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dialog h2 {
+  margin: 0.8rem 0;
+  font-size: clamp(1.6rem, 5vw, 2rem);
+  line-height: 1.15;
+}
+
+.dialog p {
+  margin: 0.8rem 0 1.5rem;
+  line-height: 1.6;
+}
+
+.acceptButton {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.8rem 1rem;
+  color: #f6e1ca;
+  background: #566f2d;
+  border: 1px solid #566f2d;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.acceptButton:hover {
+  background: #425624;
+}
+
+.acceptButton:focus-visible,
+.panel button:focus-visible {
+  outline: 3px solid #011209;
+  outline-offset: 3px;
 }
