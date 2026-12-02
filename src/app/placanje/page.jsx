@@ -19,7 +19,6 @@ import styles from './page.module.css';
 
 const AVAILABLE_HOURS = Array.from({ length: 8 }, (_, index) => (index + 12).toString().padStart(2, '0'));
 const BELGRADE_TIME_ZONE = 'Europe/Belgrade';
-const SAME_DAY_ORDER_CUTOFF_HOUR = 6;
 const IMMEDIATE_DELIVERY_START_HOUR = 11;
 const IMMEDIATE_DELIVERY_END_HOUR = 19;
 
@@ -52,17 +51,6 @@ function formatDate(value) {
   return `${day}.${month}.${year}.`;
 }
 
-function addDaysToDateInputValue(value, days) {
-  const [year, month, day] = value.split('-').map(Number);
-  const nextDate = new Date(Date.UTC(year, month - 1, day + days));
-
-  return [
-    nextDate.getUTCFullYear(),
-    String(nextDate.getUTCMonth() + 1).padStart(2, '0'),
-    String(nextDate.getUTCDate()).padStart(2, '0'),
-  ].join('-');
-}
-
 function getBelgradeDateTimeParts(date = new Date()) {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: BELGRADE_TIME_ZONE,
@@ -84,14 +72,7 @@ function getBelgradeDateInputValue(date = new Date()) {
 }
 
 function getMinimumDeliveryDate(date = new Date()) {
-  const parts = getBelgradeDateTimeParts(date);
-  const today = `${parts.year}-${parts.month}-${parts.day}`;
-
-  if (Number(parts.hour) >= SAME_DAY_ORDER_CUTOFF_HOUR) {
-    return addDaysToDateInputValue(today, 1);
-  }
-
-  return today;
+  return getBelgradeDateInputValue(date);
 }
 
 function getImmediateDeliveryFields(date = new Date()) {
@@ -112,12 +93,6 @@ function isImmediateDeliveryAvailable(date = new Date()) {
 }
 
 function getDeliveryDateMessage(minimumDate) {
-  const todayInBelgrade = getBelgradeDateInputValue();
-
-  if (minimumDate === todayInBelgrade) {
-    return '';
-  }
-
   return `Najraniji datum isporuke je ${formatDate(minimumDate)}`;
 }
 
