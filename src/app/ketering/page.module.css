@@ -736,25 +736,26 @@
 .formGrid input:focus,
 .formGrid textarea:focus,
 .formGrid select:focus,
-.pickerButton:focus {
+.datePickerControl:focus-within .pickerButton {
   outline: none;
   border-color: #566f2d;
   box-shadow: 0 0 0 4px rgba(86, 111, 45, 0.12);
 }
 
-.datePickerWrap {
+.datePickerControl {
   position: relative;
 }
 
-.hiddenDateInput {
+.formGrid .dateInput {
   position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 1px;
-  height: 1px;
-  min-height: 1px;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
   padding: 0;
-  pointer-events: none;
+  font-size: 16px;
+  cursor: pointer;
   opacity: 0;
 }
 

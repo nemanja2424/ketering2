@@ -287,7 +287,6 @@ function LoadingState() {
 function PaymentDraft() {
   const searchParams = useSearchParams();
   const hasDraft = searchParams.get('draft') === '1';
-  const dateInputRef = useRef(null);
   const bottomOrderRef = useRef(null);
 
   const [form, setForm] = useState(INITIAL_FORM);
@@ -418,12 +417,8 @@ function PaymentDraft() {
     }));
   };
 
-  const openDatePicker = () => {
-    const input = dateInputRef.current;
-
-    if (!input) {
-      return;
-    }
+  const openDatePicker = (event) => {
+    const input = event.currentTarget;
 
     try {
       input.showPicker?.();
@@ -687,21 +682,22 @@ function PaymentDraft() {
                       {form.datum ? formatDate(form.datum) : 'Datum iz pretplate'}
                     </div>
                   ) : (
-                    <div className={styles.datePickerWrap}>
-                      <button type="button" className={styles.pickerButton} onClick={openDatePicker}>
-                        {form.datum ? formatDate(form.datum) : 'dd.mm.yyyy'}
-                      </button>
-                      <input
-                        ref={dateInputRef}
-                        className={styles.hiddenDateInput}
-                        name="datum"
-                        type="date"
-                        min={minimumDeliveryDate}
-                        value={form.datum}
-                        onChange={handleChange}
-                        tabIndex={-1}
-                        required
-                      />
+                    <div>
+                      <div className={styles.datePickerControl}>
+                        <span className={styles.pickerButton} aria-hidden="true">
+                          {form.datum ? formatDate(form.datum) : 'dd.mm.yyyy'}
+                        </span>
+                        <input
+                          className={styles.dateInput}
+                          name="datum"
+                          type="date"
+                          min={minimumDeliveryDate}
+                          value={form.datum}
+                          onChange={handleChange}
+                          onClick={openDatePicker}
+                          required
+                        />
+                      </div>
                       <p className={styles.dateHelper}>{deliveryDateMessage}</p>
                     </div>
                   )}

@@ -1,6 +1,6 @@
 ﻿'use client';
 
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { FaPlus, FaTimes, FaChevronDown } from 'react-icons/fa';
 import styles from './page.module.css';
 
@@ -245,7 +245,6 @@ function formatSerbianDate(value) {
 }
 
 export default function KeteringPage() {
-  const dateInputRef = useRef(null);
   const [selectedOfferId, setSelectedOfferId] = useState(null);
   const [formData, setFormData] = useState({
     ime: '',
@@ -320,12 +319,8 @@ export default function KeteringPage() {
     }));
   };
 
-  const openDatePicker = () => {
-    const input = dateInputRef.current;
-
-    if (!input) {
-      return;
-    }
+  const openDatePicker = (event) => {
+    const input = event.currentTarget;
 
     try {
       input.showPicker?.();
@@ -801,18 +796,17 @@ export default function KeteringPage() {
             </label>
             <label>
               Datum
-              <div className={styles.datePickerWrap}>
-                <button type="button" className={styles.pickerButton} onClick={openDatePicker}>
+              <div className={styles.datePickerControl}>
+                <span className={styles.pickerButton} aria-hidden="true">
                   {formData.datum ? formatSerbianDate(formData.datum) : 'dd.mm.yyyy'}
-                </button>
+                </span>
                 <input
-                  ref={dateInputRef}
-                  className={styles.hiddenDateInput}
+                  className={styles.dateInput}
                   name="datum"
                   type="date"
                   value={formData.datum}
                   onChange={handleChange}
-                  tabIndex={-1}
+                  onClick={openDatePicker}
                 />
               </div>
             </label>
